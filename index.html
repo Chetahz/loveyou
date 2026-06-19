@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มีคำถามจะถามแหละเธอ...</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fff5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .gif-box {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #4a4a4a;
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 60px;
+            width: 100%;
+        }
+
+        /* ปรับให้ทั้งสองปุ่มมีขนาดความกว้างคงที่เท่ากัน (Fixed Width) */
+        .btn {
+            width: 130px;
+            height: 50px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s ease, background-color 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #yesBtn {
+            background-color: #ff7675;
+            color: white;
+            z-index: 10;
+        }
+
+        #noBtn {
+            background-color: #dfe6e9;
+            color: #636e72;
+            position: absolute;
+            right: 40px; /* จัดตำแหน่งเริ่มต้นให้สมดุล */
+        }
+
+        /* หน้าจอแสดงความยินดี */
+        .success-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff5f5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            padding: 20px;
+        }
+
+        .success-screen.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .success-screen h2 {
+            color: #d63031;
+            font-size: 26px;
+            margin-top: 20px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- หน้าแรก -->
+    <div class="container">
+        <div class="gif-box">💖</div>
+        <h1>รักเค้าไหมครับ?</h1>
+        
+        <div class="btn-group">
+            <button class="btn" id="yesBtn" onclick="showLove()">รักที่สุด</button>
+            <button class="btn" id="noBtn">ไม่รัก</button>
+        </div>
+    </div>
+
+    <!-- หน้าหลังจากกด "รักที่สุด" -->
+    <div class="success-screen" id="successScreen">
+        <div style="font-size: 100px;">🥰</div>
+        <h2>เย้! เค้าก็รักตัวเองที่สุดเลยครับ</h2>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const successScreen = document.getElementById('successScreen');
+
+        // ฟังก์ชันล็อกหลบสำหรับมือถือและคอมพิวเตอร์
+        function moveButton(e) {
+            e.preventDefault(); // ป้องกันการกดซ้ำซ้อน
+            
+            const padding = 30; // เว้นระยะขอบจอเล็กน้อยไม่ให้ปุ่มหลุดขอบ
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            // สุ่มตำแหน่งใหม่ทั่วหน้าจอ
+            const randomX = Math.floor(Math.random() * (maxX - padding)) + padding;
+            const randomY = Math.floor(Math.random() * (maxY - padding)) + padding;
+            
+            // ปรับตำแหน่งแบบอิสระ
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // ดักจับทุกรูปแบบการสัมผัส (ทัช/เมาส์)
+        noBtn.addEventListener('touchstart', moveButton);
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('click', moveButton);
+
+        // เมื่อกดปุ่ม "รักที่สุด"
+        function showLove() {
+            successScreen.classList.add('show');
+        }
+    </script>
+</body>
+</html>
